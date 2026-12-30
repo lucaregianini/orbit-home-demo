@@ -1,0 +1,11 @@
+# Xcode output and per-developer state
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# macOS and local script cache files
+.DS_Store
+__pycache__/
+*.py[cod]
+.build/
