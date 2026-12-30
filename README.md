@@ -1,90 +1,74 @@
-<div align="center">
+![Orbit Home on iPhone and iPad](docs/images/hero.png)
 
 # Orbit Home
 
-**A smart home app for iPhone, iPad, Apple Watch and Mac, built on Home Assistant.**
-
-![Swift](https://img.shields.io/badge/SwiftUI-iPhone_%C2%B7_iPad_%C2%B7_Watch_%C2%B7_Mac-F05138?logo=swift&logoColor=white)
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-REST_%2B_WebSocket-18BCF2?logo=homeassistant&logoColor=white)
-
-![Home, rooms, scenes and the classic design](docs/images/iphone.png)
-
-</div>
+**One app that controls the whole house.** Lights, air conditioning, TVs, the robot vacuum and more, on iPhone, iPad, Apple Watch and Mac. It's built on [Home Assistant](https://www.home-assistant.io), the open-source smart home system.
 
 > [!NOTE]
-> **This is a demo edition, made so I can share the project publicly.** It isn't what the app my family uses looks like. For privacy, I replaced the people, rooms, floor plan, device names, energy figures and all sample data with made-up ones, and left out the original history. The original app is private.
+> **This isn't what the real app looks like.** I edited this version to make it public. For privacy, the people, floor plan, device names, energy figures and all other data are made up. The app my family uses is private.
 
-I built Orbit Home because my family needed one simple place to control a house full of devices from different brands. Everyone gets their own home screen, and it works on whatever they have nearby.
+## iPhone
 
-## What it does
+<table>
+<tr>
+<td align="center"><img src="docs/images/iphone-home.png" width="200" alt="Home screen"><br><br><b>Home</b><br>Your room and favourites</td>
+<td align="center"><img src="docs/images/iphone-rooms.png" width="200" alt="3D floor plan"><br><br><b>Rooms</b><br>A 3D floor plan you can turn</td>
+<td align="center"><img src="docs/images/iphone-scenes.png" width="200" alt="Scenes"><br><br><b>Scenes</b><br>Many devices, one tap</td>
+<td align="center"><img src="docs/images/iphone-settings.png" width="200" alt="Settings"><br><br><b>Settings</b><br>A profile for each person</td>
+</tr>
+</table>
 
-- **A home screen for each person**, with their own room, favourites and scenes
-- **A 3D floor plan** you can turn, zoom and tap to open a room
-- **Climate, lights, TVs, a robot vacuum and a 3D printer** in one place
-- **Energy estimates**, activity history and device health
-- **Timed routines**, such as cooling a room for an hour before bed
-- **Widgets, Control Center, Siri and Live Activities**
-- **Two complete designs**, Classic and Nova, switchable in Settings
+There's a second complete design, Classic, which you can switch to in Settings.
 
-## On every screen
+<table>
+<tr>
+<td align="center"><img src="docs/images/iphone-classic-home.png" width="200" alt="Classic home screen"><br><br><b>Classic home</b></td>
+<td align="center"><img src="docs/images/iphone-classic-settings.png" width="200" alt="Classic settings"><br><br><b>Classic settings</b></td>
+</tr>
+</table>
 
-### iPad wall panel
+## iPad wall panel
 
-A shared dashboard for the whole home, tuned to run smoothly on an older iPad.
+A shared dashboard for the whole home, tuned to stay smooth on an older iPad.
 
 ![iPad wall panel](docs/images/ipad.png)
 
-### Mac menu bar
+## Mac menu bar
 
-![Mac menu bar panel](docs/images/mac.png)
+![Mac menu bar panel with rooms, 3D printer and lights](docs/images/mac.png)
 
-### Apple Watch
-
-A companion app with favourites, rooms and AC control. The iPhone sets it up, then it talks to Home Assistant directly. The source is in [`OrbitHomeWatch`](OrbitHomeWatch).
+There are also widgets, Control Center buttons, Live Activities and an [Apple Watch app](OrbitHomeWatch).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  V[SwiftUI screens] --> S[HomeStore]
-  S -- commands --> A[REST API]
-  A --> H[Home Assistant]
-  H -- live changes --> W[WebSocket]
-  W --> S
+  V[Screens] --> S[HomeStore]
+  S -- commands --> H[Home Assistant]
+  H -- live changes --> S
 ```
 
-- **Taps feel instant.** The screen changes straight away, then rolls back if Home Assistant reports a failure.
-- **Only useful updates.** Changes are filtered and grouped, so a chatty sensor doesn't redraw the whole app.
-- **Credentials stay in the Keychain**, never in the code.
-- **The floor plan is data.** Rooms are polygons drawn in SwiftUI's Canvas, with their own projection and hit testing.
+- **Taps feel instant.** The screen changes straight away and goes back if the command fails.
+- **It stays live.** Changes arrive over a WebSocket, filtered so a busy sensor doesn't redraw the app.
+- **The floor plan is just data.** Rooms are shapes drawn in SwiftUI, with my own 3D projection and tap detection.
+- **Passwords stay in the Keychain**, never in the code.
 
-| Folder | What's in it |
-|---|---|
-| `OrbitHome` | iPhone and iPad app |
-| `OrbitHomeWidgets` | Widgets, controls and Live Activities |
-| `OrbitHomeWatch` | Apple Watch app |
-| `OrbitHomeMac` | Mac menu bar app |
-
-## Try the demo
+## Try it
 
 You don't need Home Assistant or any devices.
 
 1. Open `OrbitHome.xcodeproj` in Xcode.
-2. Choose the **OrbitHome** scheme and an iPhone or iPad simulator.
-3. Run it. The app starts in demo mode with a fictional home.
-
-To run it on a real device, set your own team and bundle IDs first.
+2. Choose **OrbitHome** and an iPhone or iPad simulator.
+3. Run it. It starts in a made-up demo home.
 
 ## Known limits
 
-- Device mappings are written for one home. Another home needs its own entity IDs in Settings.
+- The device list is written for one home, so another home needs its own setup.
 - There are no automated tests yet.
 - Energy numbers are estimates, not meter readings.
 
 ## How I built this
 
-I decided what it should do and how it should look, wired up the real devices, and refined it with my family's feedback. I used AI coding assistants to write much of the code.
+I decided what it should do and how it should look, connected the real devices, and improved it with my family's feedback. I used AI coding assistants to write much of the code.
 
-## Licence
-
-[MIT](LICENSE)
+[MIT licence](LICENSE)
